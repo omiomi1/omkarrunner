@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevent scroll on initial load */
+  @apply bg-gray-100 text-gray-900 transition-colors duration-300;
+}
+
+body.dark {
+  @apply bg-gray-900 text-gray-100;
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-200 dark:bg-gray-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-blue-500 dark:bg-blue-700 rounded-full;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-blue-600 dark:bg-blue-600;
+}
+
+/* Monaco Editor overrides for theme transition */
+.monaco-editor, .monaco-editor-background, .monaco-editor .inputarea.ime-input {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
